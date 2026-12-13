@@ -1,5 +1,36 @@
 local M = {}
 
+-- NOTE: Highlight extraction/transformations
+
+---@param ... string?
+---@return vim.api.keyset.get_hl_info, integer, string?
+function M.get_hl(...)
+	for index, hl in ipairs({ ... }) do
+		if type(hl) ~= "string" then
+			goto continue
+		end
+
+		local hl_value = vim.api.nvim_get_hl(0, { name = hl, link = false })
+		if type(hl_value) == "table" and not vim.tbl_isempty(hl_value) then
+			return hl_value, index, hl
+		end
+
+		::continue::
+	end
+
+	return vim.empty_dict(), -1, nil
+end
+
+---@param hl_or_color hl_color|hl_color[]
+---@param attribute hl_color_attribute
+function M.get_color(hl_or_color, attribute)
+	-- TODO: Strict type checking here
+
+	local hls
+	for index, hl in ipairs(hls) do
+	end
+end
+
 -- NOTE: Color format conversions
 function M.dec_to_rgb(dec_color)
 	-- Strict type checking
@@ -52,26 +83,5 @@ return M
 
 -- NOTE: Type Definitions
 
----@alias Color string|integer|table # string to hex color code, color alias defined by heirline.load_colors() or fallback to vim standard color name; integer to 24-bit color.
-
----@class highlight
----@field fg? Color  The foreground color
----@field bg? Color  The background color
----@field sp? Color  The underline/undercurl color, if any
----@field bold? boolean
----@field italic? boolean
----@field reverse? boolean
----@field inverse? boolean
----@field standout? boolean
----@field underline? boolean
----@field undercurl? boolean
----@field underdouble? boolean
----@field underdotted? boolean
----@field underdashed? boolean
----@field strikethrough? boolean
----@field altfont? boolean
----@field nocombine? boolean
----@field ctermfg? HeirlineCtermColor  The foreground color
----@field ctermbg? HeirlineCtermColor  The background color
----@field cterm? HeirlineCtermStyle  The special style for cterm
----@field force? boolean  Control whether the parent's hl fields will override child's hl
+---@alias hl_color integer|string|vim.api.keyset.get_hl_info
+---@alias hl_color_attribute "fg"|"bg"|"sp"|"ctermfg"|"ctermbg"

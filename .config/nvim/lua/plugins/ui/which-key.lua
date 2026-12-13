@@ -19,6 +19,7 @@ return {
 		wk.add({
 			{ "<leader>c", group = "Convert units", icon = "󰈍" },
 			{ "<leader>ce", group = "Encoding method" },
+			{ "<leader>F", group = "Filetree", icon = "" },
 		})
 	end,
 }

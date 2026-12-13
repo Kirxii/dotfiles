@@ -24,16 +24,22 @@ local StatusColumnNumber = {
 
 		local diagnostic = vim.diagnostic.get(0, { lnum = self.lnum - 1 })
 
-		if diagnostic[1] then
+		--[[ if diagnostic[1] then
 			highlight = self.SEVERITY_HIGHLIGHT[diagnostic[1].severity]
 		elseif self.is_current then
 			highlight = "%#RainbowDelimiterGreen#"
 		elseif self.relnum <= 10 then
 			highlight = string.format("%%#LineNr%s#", self.relnum)
-		end
+		end ]]
 		text = string.format("%%=%s%3s", highlight, self.num)
 
 		return text
+	end,
+	hl = function(self)
+		if self.is_current then
+			return { fg = COLORS.green, sp = COLORS.red, bold = true, undercurl = true }
+		end
+		return "LineNr"
 	end,
 }
 

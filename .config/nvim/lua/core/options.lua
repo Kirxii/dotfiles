@@ -14,3 +14,7 @@ vim.opt.expandtab = true
 vim.opt.smartindent = true
 
 vim.o.laststatus = 3
+
+vim.diagnostic.config({
+	update_in_insert = true,
+})

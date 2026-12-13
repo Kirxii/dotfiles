@@ -1,4 +1,5 @@
 require("core.lazy")
 require("core.options")
+require("core.autocommands")
 require("core.highlights")
 require("core.keymaps")

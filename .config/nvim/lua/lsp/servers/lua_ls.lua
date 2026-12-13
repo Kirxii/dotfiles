@@ -21,7 +21,7 @@ return {
 		Lua = {
 			hint = { enable = true },
 			hover = {
-				expandAlias = true,
+				expandAlias = false,
 				viewString = true,
 				viewStringMaxLength = 1000,
 			},
